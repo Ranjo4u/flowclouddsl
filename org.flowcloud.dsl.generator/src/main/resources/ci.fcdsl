@@ -1,0 +1,14 @@
+pipeline CI {
+  on {
+    push
+  }
+
+  job build {
+    runsOn: "ubuntu-latest"
+    steps {
+      uses "Checkout": "actions/checkout@v4"
+      run "Build": "./gradlew build"
+      run "Test": "./gradlew test"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+rootProject.name = 'flowclouddsl.parent'
+
+include 'org.flowcloud.dsl'
+include 'org.flowcloud.dsl.ide'
+include 'org.flowcloud.dsl.tests'
+include 'org.flowcloud.dsl.generator'

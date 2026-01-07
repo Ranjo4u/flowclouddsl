@@ -1,0 +1,49 @@
+// Keeps a simple Xtext project layout working with Gradle.
+// IMPORTANT: do NOT add generated Xtend output folders as *inputs*.
+// Xtend will generate Java into its own output directory; including that output
+// directory as a source directory causes duplicate-class compilation errors.
+
+if (name.endsWith('.tests')) {
+	sourceSets {
+		main {
+			java.srcDirs = []
+			resources.srcDirs = []
+		}
+		test {
+				java.srcDirs = ['src', 'src-gen']
+			resources.srcDirs = ['src', 'src-gen']
+				xtend.outputDir = 'build/xtend-gen/test'
+		}
+	}
+} else {
+	sourceSets {
+		main {
+				java.srcDirs = ['src', 'src-gen']
+			resources.srcDirs = ['src', 'src-gen']
+				xtend.outputDir = 'build/xtend-gen/main'
+		}
+		test {
+			java.srcDirs = []
+			resources.srcDirs = []
+		}
+	}
+}
+
+sourceSets.all {
+	resources.exclude '**/*.g', '**/*.mwe2', '**/*.xtend', '**/*._trace'
+}
+
+jar {
+	from('model') {
+		into('model')
+	}
+	manifest {
+		attributes 'Bundle-SymbolicName': project.name
+	}
+}
+
+plugins.withId('war') {
+	war {
+		webAppDirectory = file('WebRoot')
+	}
+}

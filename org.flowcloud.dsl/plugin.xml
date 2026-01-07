@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<plugin>
+
+  <extension point="org.eclipse.xtext.extension">
+    <language
+        name="org.flowcloud.dsl.FlowCloudDSL"
+        fileExtensions="fcdsl"
+        grammar="org.flowcloud.dsl.FlowCloudDSL"
+        injectorProvider="org.flowcloud.dsl.FlowCloudDSLStandaloneSetup">
+    </language>
+  </extension>
+
+</plugin>

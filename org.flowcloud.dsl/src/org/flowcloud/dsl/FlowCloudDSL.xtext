@@ -1,0 +1,74 @@
+grammar org.flowcloud.dsl.FlowCloudDSL with org.eclipse.xtext.common.Terminals
+
+generate flowCloudDSL "http://www.flowcloud.org/dsl/FlowCloudDSL"
+
+Model:
+    pipeline=Pipeline;
+
+Pipeline:
+    'pipeline' name=ID '{'
+        (triggers=Triggers)?
+        (jobs+=Job)*
+    '}';
+
+Triggers:
+    'on' '{'
+        triggers+=Trigger+
+    '}';
+
+Trigger:
+      PushTrigger
+    | PullRequestTrigger
+    | WorkflowDispatchTrigger;
+
+PushTrigger:
+    'push' ('branches' ':' '[' branches+=ID (',' branches+=ID)* ']')?;
+
+PullRequestTrigger:
+    'pull_request' ('branches' ':' '[' branches+=ID (',' branches+=ID)* ']')?;
+
+WorkflowDispatchTrigger:
+    'workflow_dispatch';
+
+Job:
+    'job' name=ID '{'
+        ('runsOn' ':' runsOn=STRING)?
+        ('needs' ':' '[' needs+=[Job] (',' needs+=[Job])* ']')?
+        (env=EnvBlock)?
+        (strategy=Strategy)?
+        'steps' '{'
+            steps+=Step+
+        '}'
+    '}';
+
+EnvBlock:
+    'env' '{'
+        vars+=EnvVar+
+    '}';
+
+EnvVar:
+    key=ID '=' value=STRING;
+
+Strategy:
+    'strategy' '{'
+        'matrix' '{'
+            axes+=MatrixAxis+
+        '}'
+    '}';
+
+MatrixAxis:
+    key=ID ':' '[' values+=STRING (',' values+=STRING)* ']';
+
+Step:
+      UsesStep
+    | RunStep;
+
+UsesStep:
+    'uses' (name=STRING)? ':' action=STRING
+        ('with' '{' inputs+=Input* '}')?;
+
+RunStep:
+    'run' (name=STRING)? ':' command=STRING;
+
+Input:
+    key=ID '=' value=STRING;

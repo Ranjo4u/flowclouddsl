@@ -1,0 +1,25 @@
+plugins {
+    id 'java'
+    id 'org.xtext.xtend'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Xtext runtime for the generated language
+    implementation project(':org.flowcloud.dsl')
+
+    // Xtext testing support (JUnit 5)
+    testImplementation "org.eclipse.xtext:org.eclipse.xtext.testing:${xtextVersion}"
+    testImplementation "org.eclipse.xtext:org.eclipse.xtext.testing.util:${xtextVersion}"
+
+    // JUnit 5
+    testImplementation "org.junit.jupiter:junit-jupiter-api:5.10.2"
+    testRuntimeOnly "org.junit.jupiter:junit-jupiter-engine:5.10.2"
+}
+
+test {
+    useJUnitPlatform()
+}

@@ -1,0 +1,10 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: FlowCloudDSL Tests
+Bundle-SymbolicName: org.flowcloud.dsl.tests;singleton:=true
+Bundle-Version: 1.0.0.qualifier
+Bundle-Vendor: Group203
+Bundle-RequiredExecutionEnvironment: JavaSE-17
+Require-Bundle: org.flowcloud.dsl,
+ org.eclipse.xtext.testing,
+ org.junit.jupiter.api

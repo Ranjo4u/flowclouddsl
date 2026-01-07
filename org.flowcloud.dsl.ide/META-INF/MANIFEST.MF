@@ -1,0 +1,15 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: FlowCloudDSL IDE
+Bundle-SymbolicName: org.flowcloud.dsl.ide;singleton:=true
+Bundle-Version: 1.0.0.qualifier
+Bundle-Vendor: Group203
+Bundle-RequiredExecutionEnvironment: JavaSE-17
+Require-Bundle: org.flowcloud.dsl,
+ org.eclipse.xtext.ide,
+ org.eclipse.xtext.xbase.ide,
+ org.eclipse.emf.ecore,
+ org.eclipse.emf.common,
+ com.google.inject
+Export-Package: org.flowcloud.dsl.ide
+Bundle-ActivationPolicy: lazy
